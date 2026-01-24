@@ -10,8 +10,8 @@ The first step is to write a clear Product Requirements Document (PRD) that outl
 
 #### Skills: 
 
-* [prd-from-prompt](../prd-from-prompt/SKILL.md) writes a document from a feature description and clarifying questions
-* [prd-from-screenshot](../prd-from-screenshot/SKILL.md) writes a document by analyzing screenshots
+* [prd-from-prompt](./prd-from-prompt/SKILL.md) writes a document from a feature description and clarifying questions
+* [prd-from-screenshot](./prd-from-screenshot/SKILL.md) writes a document by analyzing screenshots
 
 #### Output:
 
@@ -23,7 +23,7 @@ The next step is to convert the PRD into a structured JSON format that the auton
 
 #### Skills: 
 
-* [dev-init](../dev-init/SKILL.md) creates a new branch, generates a `prd.json` file from the PRD markdown. Archives existing `prd.json` and `progress.txt` of existing feature if any.
+* [dev-init](./dev-init/SKILL.md) creates a new branch, generates a `prd.json` file from the PRD markdown. Archives existing `prd.json` and `progress.txt` of existing feature if any.
 
 #### Output:
 
@@ -37,7 +37,7 @@ The final step is to implement the user stories defined in the PRD, one at a tim
 
 #### Skills: 
 
-* [dev-next-us](../dev-next-us/SKILL.md) starts from the highest priority uncompleted user story, implements it, runs quality checks, updates `prd.json` and `progress.txt`, and commits the changes.
+* [dev-next-us](./dev-next-us/SKILL.md) starts from the highest priority uncompleted user story, implements it, runs quality checks, updates `prd.json` and `progress.txt`, and commits the changes.
 
 #### Output:
 
