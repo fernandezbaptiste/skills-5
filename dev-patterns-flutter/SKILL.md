@@ -7,6 +7,30 @@ description: "Common Flutter specific development patterns. Triggers: flutter, m
 
 This skill provides common Flutter development patterns to be used when developping Flutter apps with Riverpod.
 
+## Use `const` widgets instances whenever possible
+
+```dart
+return const Padding(
+  padding: EdgeInsets.all(8.0),
+  child: Icon(Icons.star),
+);
+```
+
+## Provide unique keys to widget instances in lists
+
+```dart
+ListView.builder(
+  itemCount: items.length,
+  itemBuilder: (context, index) {
+    final item = items[index];
+    return Tile(
+      key: ValueKey(item.id), // Unique key based on item ID
+      data: item,
+    );
+  },
+);
+```
+
 ## Always prefix provider declarations with `$`
 
 ```dart
