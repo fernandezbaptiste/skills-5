@@ -4,7 +4,7 @@ Common skills I use with my coding agents. I try to keep it minimal and focused 
 
 ## Workflow
 
-# 01 - Write the PRD
+### 01 - Write the PRD
 
 The first step is to write a clear Product Requirements Document (PRD) that outlines the feature to be developed, including user stories and acceptance criteria.
 
@@ -17,7 +17,7 @@ The first step is to write a clear Product Requirements Document (PRD) that outl
 
 * `tasks/prd-[feature-name].md`
 
-# 02 - Init dev : create a json status file to track the progress
+### 02 - Init dev : create a json status file to track the progress
 
 The next step is to convert the PRD into a structured JSON format that the autonomous agent can use to track progress and manage development tasks.
 
@@ -31,7 +31,7 @@ The next step is to convert the PRD into a structured JSON format that the auton
 * `prd.json`
 * `archive/[previous-feature]/prd.json|progress.txt` if any
 
-# 03 - Develop the user stories one by one and update the status file
+### 03 - Develop the user stories one by one and update the status file
 
 The final step is to implement the user stories defined in the PRD, one at a time, while updating the progress log to reflect completed work and any learnings.
 
