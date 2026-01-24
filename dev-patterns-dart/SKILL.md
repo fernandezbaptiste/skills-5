@@ -29,6 +29,10 @@ class Example {
 /// Define a sealed class with subclasses
 sealed class Result<T> {
   const Result();
+
+  const factory Result.success(T data) = Success<T>;
+
+  const factory Result.error(int code) = Error<T>;
 }
 
 class Success<T> extends Result<T> {
