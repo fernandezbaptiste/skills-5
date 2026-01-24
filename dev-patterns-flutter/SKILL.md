@@ -1,0 +1,69 @@
+---
+name: dev-patterns-flutter
+description: "Common Flutter specific development patterns. Triggers: flutter, mobile, app, riverpod"
+---
+
+# Flutter Development Patterns
+
+This skill provides common Flutter development patterns to be used when developping Flutter apps with Riverpod.
+
+## Always prefix provider declarations with `$`
+
+```dart
+final $example = Provider<Example>((ref) {
+  return Example();
+});
+```
+
+
+## For providers which needs initialization, create two providers: `$load<Name>` and `$name`
+
+```dart
+final $loadExample = FutureProvider<Example>((ref) async {
+  // Async initialization logic
+});
+
+final $example = Provider<Example>((ref) {
+  final asyncValue = ref.watch($loadExample);
+  return switch (asyncValue) {
+    AsyncData(value) => value,
+    _ => throw Exception('Example is not initialized'),
+  }
+```
+
+## Use `AsyncValue` for asynchronous loading states
+
+```dart
+class ExampleNotifier extends AsyncNotifier<State> {
+  @override
+  Future<State> build() async {
+    // Initial loading state
+    return fetchData();
+  }
+
+  Future<void> refresh() async {
+    // Set loading state
+    state = const AsyncValue.loading();
+    try {
+      final data = await fetchData();
+      // Set data state
+      state = AsyncValue.data(data);
+    } catch (e, st) {
+      // Set error state
+      state = AsyncValue.error(e, st);
+    }
+  }
+}
+```
+
+## NEVER put hardcoded strings in the UI, create a `ConsumerWidget` and watch `$l10n` instead
+
+```dart
+class Example extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = ref.watch($l10n);
+    return Text(l10n.exampleHelloWorld);
+  }
+}
+```

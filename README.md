@@ -38,6 +38,8 @@ The final step is to implement the user stories defined in the PRD, one at a tim
 #### Skills: 
 
 * [dev-next-us](./dev-next-us/SKILL.md) starts from the highest priority uncompleted user story, implements it, runs quality checks, updates `prd.json` and `progress.txt`, and commits the changes.
+* [dev-patterns-dart](./dev-patterns-dart/SKILL.md) exposes common Dart development patterns to be used when developping Dart programs.
+* [dev-patterns-flutter](./dev-patterns-flutter/SKILL.md) exposes common Flutter development patterns to be used when developping Flutter apps with Riverpod.
 
 #### Output:
 
