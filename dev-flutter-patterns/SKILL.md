@@ -1,5 +1,5 @@
 ---
-name: dev-patterns-flutter
+name: dev-flutter-patterns
 description: "Common Flutter specific development patterns. Triggers: flutter, mobile, app, riverpod"
 ---
 

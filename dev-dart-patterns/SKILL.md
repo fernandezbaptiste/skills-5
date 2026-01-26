@@ -1,5 +1,5 @@
 ---
-name: dev-patterns-dart
+name: dev-dart-patterns
 description: "Common Dart specific development patterns. Triggers: flutter, dart"
 ---
 

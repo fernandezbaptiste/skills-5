@@ -1,5 +1,5 @@
 ---
-name: dev-init
+name: dev-feature-init
 description: "Convert PRDs to prd.json format for the autonomous agent system. Use when you have an existing PRD and need to convert it to a JSON format. Triggers on: convert this prd, turn this into progress json format, create prd.json from this, init dev."
 ---
 

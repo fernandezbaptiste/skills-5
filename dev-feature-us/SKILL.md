@@ -1,5 +1,5 @@
 ---
-name: dev-next-us
+name: dev-feature-us
 description: "Implement the next highest priority user story from the PRD. Triggers on: implement the next feature, dev next feature, dev next us, dev next user story."
 ---
 
