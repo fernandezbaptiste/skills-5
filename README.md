@@ -27,7 +27,7 @@ The first step is to write a clear Product Requirements Document (PRD) that outl
 
 ##### Skills: 
 
-* [prd-from-prompt](./prd-from-prompt/SKILL.md) writes a document from a feature description and clarifying questions
+* [prd](./prd/SKILL.md) ask it to create a new feature.
 * [prd-from-screenshot](./prd-from-screenshot/SKILL.md) writes a document by analyzing screenshots
 
 ##### Output:
@@ -36,18 +36,19 @@ The first step is to write a clear Product Requirements Document (PRD) that outl
 
 #### Feature development
 
-##### Initialization
+Develop a single feature by following these steps.
 
-The next step is to convert the PRD into a structured JSON format that the autonomous agent can use to track progress and manage development tasks.
+##### Select current feature
+
+Select the current feature to work on by setting it as active in the PRD system. This creates a new git branch for the feature.
 
 ###### Skills: 
 
-* [dev-feature-init](./dev-feature-init/SKILL.md) defines a new branch, generates a `prd.json` file from the PRD markdown. Archives existing `prd.json` and `progress.txt` of existing feature if any.
+* [prd](./prd/SKILL.md) sets the current feature as active. It also creates a new git branch for the feature.
 
 ###### Output:
 
-* `prd.json`
-* `archive/[previous-feature]/prd.json|progress.txt` if any
+* Creates and checks out a git branch `feat/[feature]`
 
 ##### Develop the next user story
 
@@ -55,24 +56,23 @@ The next steps are to implement the user stories defined in the PRD, one at a ti
 
 ###### Skills: 
 
-* [dev-feature-us](./dev-feature-us/SKILL.md) starts from the highest priority uncompleted user story in `prd.json`, implements it, runs quality checks, wait for user review, updates `prd.json` and `progress.txt`, and commits the changes.
+* [dev-next-us](./dev-next-us/SKILL.md) starts from the highest priority uncompleted user story in `progress.md`, implements it, runs quality checks, wait for user review, updates its status, and commits the changes.
 * [dev-dart-patterns](./dev-dart-patterns/SKILL.md) exposes common Dart development patterns to be used when developping Dart programs.
 * [dev-flutter-patterns](./dev-flutter-patterns/SKILL.md) exposes common Flutter development patterns to be used when developping Flutter apps with Riverpod.
 
 ###### Output:
 
 * updated codebases with the user story implemented
-* `prd.json` with updated `completed: true` for finished stories
-* `progress.txt` with detailed progress reports and lessons learned
+* `progress.md` with updated status for completed user story
 * new commit 
 
 ##### Repeat until feature completion
 
-Repeat the previous step until all user stories in the PRD are marked as completed.
+Repeat the previous step until all user stories in the progress file are marked as completed.
 
 ###### Output:
 
-* `prd.json` contains all user stories with `completed: true`
+* `progress.md` contains all user stories marked as completed
 * feature branch merged into main
 
 ## About
