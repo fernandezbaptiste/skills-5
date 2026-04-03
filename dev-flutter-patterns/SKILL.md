@@ -1,13 +1,20 @@
 ---
 name: dev-flutter-patterns
-description: "Common Flutter specific development patterns. Triggers: flutter, mobile, app, riverpod"
+description: "Build Flutter widgets, manage state with Riverpod providers, and handle localization in Dart apps. Use when creating or modifying Flutter/Dart code, working with Riverpod state management, or structuring provider architecture. Triggers: flutter, dart, widget, riverpod, provider, StatelessWidget, StatefulWidget, ConsumerWidget, state management, AsyncNotifier, l10n"
 ---
 
-# Flutter Development Patterns
+# Flutter + Riverpod Development Patterns
 
-This skill provides common Flutter development patterns to be used when developping Flutter apps with Riverpod.
+## Quick Reference
 
-## Use `const` widgets instances whenever possible
+| Rule | Do | Don't |
+|------|----|-------|
+| Widget instances | `const Padding(...)` | Non-const when all args are const |
+| List items | `key: ValueKey(item.id)` | Omit keys in dynamic lists |
+| Provider naming | `$example`, `$loadExample` | `exampleProvider` without `$` prefix |
+| UI strings | `ref.watch($l10n).label` | Hardcoded `"Hello"` in widgets |
+
+## Use `const` widget instances whenever possible
 
 ```dart
 return const Padding(
@@ -24,7 +31,7 @@ ListView.builder(
   itemBuilder: (context, index) {
     final item = items[index];
     return Tile(
-      key: ValueKey(item.id), // Unique key based on item ID
+      key: ValueKey(item.id),
       data: item,
     );
   },
@@ -39,8 +46,9 @@ final $example = Provider<Example>((ref) {
 });
 ```
 
+## For providers needing initialization, create `$load<Name>` and `$name` pair
 
-## For providers which needs initialization, create two providers: `$load<Name>` and `$name`
+The `$load` provider handles async initialization; the `$name` provider unwraps it synchronously for consumers.
 
 ```dart
 final $loadExample = FutureProvider<Example>((ref) async {
@@ -50,9 +58,10 @@ final $loadExample = FutureProvider<Example>((ref) async {
 final $example = Provider<Example>((ref) {
   final asyncValue = ref.watch($loadExample);
   return switch (asyncValue) {
-    AsyncData(value) => value,
+    AsyncData(:final value) => value,
     _ => throw Exception('Example is not initialized'),
-  }
+  };
+});
 ```
 
 ## Use `AsyncValue` for asynchronous loading states
@@ -61,26 +70,23 @@ final $example = Provider<Example>((ref) {
 class ExampleNotifier extends AsyncNotifier<State> {
   @override
   Future<State> build() async {
-    // Initial loading state
     return fetchData();
   }
 
   Future<void> refresh() async {
-    // Set loading state
     state = const AsyncValue.loading();
     try {
-      final data = await fetchData();
-      // Set data state
-      state = AsyncValue.data(data);
+      state = AsyncValue.data(await fetchData());
     } catch (e, st) {
-      // Set error state
       state = AsyncValue.error(e, st);
     }
   }
 }
 ```
 
-## NEVER put hardcoded strings in the UI, create a `ConsumerWidget` and watch `$l10n` instead
+## Never hardcode strings in UI — watch `$l10n` instead
+
+Create a `ConsumerWidget` and access localized strings via the `$l10n` provider.
 
 ```dart
 class Example extends ConsumerWidget {
